@@ -1,0 +1,312 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Root studio account anchor for syncing camera preferences, custom LUT presets, and cloud-backed capture manifests.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase UID owning this workspace."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Creator display name shown in the studio header."
+        },
+        "storageTier": {
+          "type": "string",
+          "enum": ["studio", "cinema-pro"],
+          "description": "Active studio cloud backup tier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the workspace was initialized."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest profile update."
+        }
+      },
+      "required": ["ownerId", "displayName", "storageTier", "createdAt", "updatedAt"]
+    },
+    "CameraSettings": {
+      "title": "CameraSettings",
+      "description": "Synced pro camera defaults and viewfinder assist settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "defaultResolution": {
+          "type": "string",
+          "enum": ["4K", "1080P"]
+        },
+        "defaultFps": {
+          "type": "number"
+        },
+        "defaultLutId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "anamorphicRatio": {
+          "type": "string",
+          "enum": ["off", "1.33x", "1.55x", "1.8x"]
+        },
+        "gridOverlay": {
+          "type": "boolean"
+        },
+        "focusPeaking": {
+          "type": "boolean"
+        },
+        "zebraWarning": {
+          "type": "boolean"
+        },
+        "autoCloudBackup": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "defaultResolution",
+        "defaultFps",
+        "defaultLutId",
+        "anamorphicRatio",
+        "gridOverlay",
+        "focusPeaking",
+        "zebraWarning",
+        "autoCloudBackup",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ColorPreset": {
+      "title": "ColorPreset",
+      "description": "Custom film-grade color LUT and anamorphic styling preset saved to Cloud Vault.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "baseLut": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "exposure": {
+          "type": "number"
+        },
+        "contrast": {
+          "type": "number"
+        },
+        "highlights": {
+          "type": "number"
+        },
+        "shadows": {
+          "type": "number"
+        },
+        "saturation": {
+          "type": "number"
+        },
+        "temperature": {
+          "type": "number"
+        },
+        "tint": {
+          "type": "number"
+        },
+        "grain": {
+          "type": "number"
+        },
+        "halation": {
+          "type": "number"
+        },
+        "vignette": {
+          "type": "number"
+        },
+        "anamorphicFlare": {
+          "type": "string",
+          "enum": ["none", "cobalt", "amber", "gold"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "description",
+        "baseLut",
+        "exposure",
+        "contrast",
+        "highlights",
+        "shadows",
+        "saturation",
+        "temperature",
+        "tint",
+        "grain",
+        "halation",
+        "vignette",
+        "anamorphicFlare",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CaptureManifest": {
+      "title": "CaptureManifest",
+      "description": "Cloud-backed 4K photo, cinema video, or 120fps slow-motion capture metadata and grading recipe.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["photo", "video", "cinematic", "slomo"]
+        },
+        "resolution": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "fps": {
+          "type": "number"
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "zoomLevel": {
+          "type": "number"
+        },
+        "focalLengthMm": {
+          "type": "number"
+        },
+        "iso": {
+          "type": "number"
+        },
+        "shutterSpeed": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "aperture": {
+          "type": "number"
+        },
+        "kelvin": {
+          "type": "number"
+        },
+        "anamorphicRatio": {
+          "type": "string",
+          "enum": ["off", "1.33x", "1.55x", "1.8x"]
+        },
+        "lutName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["live", "tokyo", "portrait", "alpine", "upload"]
+        },
+        "localAssetId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isFavorite": {
+          "type": "boolean"
+        },
+        "aiNotes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "palette": {
+          "type": "array",
+          "description": "Up to 5 dominant hex color swatches extracted from the captured frame."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "mode",
+        "resolution",
+        "fps",
+        "durationSec",
+        "zoomLevel",
+        "focalLengthMm",
+        "iso",
+        "shutterSpeed",
+        "aperture",
+        "kelvin",
+        "anamorphicRatio",
+        "lutName",
+        "sourceType",
+        "localAssetId",
+        "isFavorite",
+        "aiNotes",
+        "palette",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Root workspace profile per authenticated filmmaker."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/CameraSettings" },
+      "description": "Synced pro camera defaults and viewfinder assist flags."
+    },
+    "/users/{userId}/presets/{presetId}": {
+      "schema": { "$ref": "#/entities/ColorPreset" },
+      "description": "Saved custom film-grade color grading presets and AI-generated LUT recipes."
+    },
+    "/users/{userId}/captures/{captureId}": {
+      "schema": { "$ref": "#/entities/CaptureManifest" },
+      "description": "Cloud-backed capture records storing EXIF optics, lens settings, grading recipe, and local high-res blob ID."
+    }
+  }
+}

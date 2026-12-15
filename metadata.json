@@ -1,0 +1,6 @@
+{
+  "name": "Aperture Pro",
+  "description": "Flagship 4K cinema camera and real-time grading studio with 30x optical-style clear zoom, 120fps slow-motion capture, cinematic depth bokeh, anamorphic lens emulation, film LUT presets, AI cinematography director, and cloud backup.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
